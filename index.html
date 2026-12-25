@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stride Ghana | Shoes delivered in Winneba</title>
+<meta name="description" content="Sneakers, sandals and formal shoes delivered in Winneba. Share your location to view the collection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+:root{--navy:#0d1b3d;--chalk:#eceff3;--paper:#fff;--gold:#f2b900;--red:#b3202a;--green:#006b3f;--mute:#4a5670;--line:#cdd3de}
+*{box-sizing:border-box;margin:0}
+body{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;background:var(--chalk);color:var(--navy);line-height:1.55;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.cond{font-stretch:62%;font-weight:900;letter-spacing:-.01em;line-height:.9}
+header{background:var(--navy);color:#fff}
+header .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font-size:28px;text-decoration:none}
+nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1}
+#chip{display:none;background:var(--gold);color:var(--navy);font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px}
+.hero{padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center}
+h1{font-size:clamp(64px,11vw,148px)}
+.hero p.lead{max-width:46ch;margin-top:22px;color:var(--mute);font-size:19px}
+.shoe{display:block;width:min(420px,90%);margin-top:28px;color:var(--navy)}
+/* shoebox-label card: the one memorable element */
+.label{background:var(--paper);border:2px solid var(--navy);border-radius:4px;padding:26px;position:relative;box-shadow:8px 8px 0 var(--gold)}
+.label::before{content:"";position:absolute;inset:6px;border:1px dashed var(--line);pointer-events:none}
+.label h2{font-size:38px;margin-bottom:8px}
+.label p{color:var(--mute);font-size:15px}
+button,select{font:inherit}
+.btn{display:block;width:100%;margin-top:18px;background:var(--navy);color:#fff;border:0;border-radius:3px;padding:14px 18px;font-weight:700;font-size:17px;cursor:pointer}
+.btn:hover{background:#16295a}.btn:disabled{opacity:.6;cursor:wait}
+.fine{font-size:13px;margin-top:12px}
+.or{margin:18px 0 6px;font-size:14px;font-weight:600}
+select{width:100%;padding:11px;border:1.5px solid var(--navy);border-radius:3px;background:#fff;color:var(--navy)}
+.result{margin-top:16px;padding:12px 14px;border-left:6px solid var(--line);background:var(--chalk);font-size:15px;min-height:0}
+.result:empty{display:none}
+.result.ok{border-color:var(--green)}.result.no{border-color:var(--red)}.result.warn{border-color:var(--gold)}
+.result b{display:block;font-size:17px}
+section.shop{background:var(--paper);padding:60px 0}
+.shop h2{font-size:clamp(44px,7vw,80px);margin-bottom:6px}
+.tabs{display:flex;gap:8px;margin:22px 0;flex-wrap:wrap}
+.tabs button{background:none;border:1.5px solid var(--navy);border-radius:99px;padding:7px 16px;cursor:pointer;color:var(--navy)}
+.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.card{border:1px solid var(--line);display:flex;flex-direction:column}
+.card .pic{aspect-ratio:4/3;display:grid;place-items:center;background:#fff;overflow:hidden}
+.card .pic img{display:block;width:100%;height:100%;object-fit:contain}
+.card .body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:2px;flex:1}
+.card h3{font-size:19px;font-weight:700}
+.card .m{color:var(--mute);font-size:14px}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px}
+.price{font-weight:800;font-size:20px}
+.add{background:var(--gold);border:0;border-radius:3px;padding:8px 14px;font-weight:700;cursor:pointer;color:var(--navy)}
+.promise{padding:60px 0}
+.promise .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.promise h3{font-size:30px;margin-bottom:6px}
+.promise p{color:var(--mute);font-size:16px}
+footer{background:var(--navy);color:#cfd6e6;padding:34px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+#location-gate{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:#0d1b3de8}
+#location-gate[hidden], [hidden]{display:none!important}
+#location-gate .label{width:min(100%,520px)}
+#location-gate .fine{color:var(--mute)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.promise .wrap{grid-template-columns:1fr}nav{display:none}header #chip{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="shoe" viewBox="0 0 120 60"><path fill="currentColor" d="M4 42c0-6 3-9 8-10l15-4c5-1 8-5 10-10l3-6 9 5c4 3 9 5 14 6l22 5c10 2 18 7 20 14v3H4z"/><path d="M4 49h112" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".45"/><path d="M40 22l7 5M50 25l7 5" stroke="#fff" stroke-width="2" opacity=".7"/></symbol></svg>
+
+<div id="location-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="label">
+    <h2 class="cond" id="gate-title">Check your delivery area</h2>
+    <p>We currently deliver in Winneba. The delivery boundary is approximated as an 8 km radius from the town centre. Share your location to check eligibility and unlock the shoe collection.</p>
+    <p class="fine">With your permission, we save an approximate location (rounded to about 100 m) for delivery planning and to understand where to expand. The saved record contains no name or contact details and expires after 90 days. Your location is not saved if you decline or the check cannot be completed.</p>
+    <button class="btn" id="check" type="button" autofocus>Check available areas</button>
+    <div class="result" id="result" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<header inert><div class="wrap">
+  <a class="logo cond" href="/">STRIDE GHANA</a>
+  <nav aria-label="Main"><a href="#shop">Shop</a><a href="#delivery">Delivery</a><a href="#help">Help</a></nav>
+  <span id="chip" role="status"></span>
+</div></header>
+
+<main inert>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1 class="cond">Shoes that<br>get to you.</h1>
+    <p class="lead">Sneakers, sandals and formal pairs. We currently deliver in Winneba. Share your location to check delivery availability and view the collection.</p>
+    <svg class="shoe" viewBox="0 0 120 60" role="img" aria-label="Sneaker illustration"><use href="#shoe"/></svg>
+  </div>
+
+  <div class="label" id="delivery">
+    <h2 class="cond">Winneba delivery</h2>
+    <p>Location is required to check delivery availability and view the shoe collection.</p>
+  </div>
+</div></section>
+
+<section class="shop" id="shop" hidden><div class="wrap">
+  <h2 class="cond" id="shop-title" tabindex="-1">New this week</h2>
+  <p class="m" style="color:var(--mute)">Prices in Ghana cedis. Delivery fee is added at checkout.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Filter by type"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="promise" id="help"><div class="wrap">
+  <div><h3 class="cond">Delivery you can plan around</h3><p>Delivery is currently available in Winneba. We will confirm the delivery fee and timing with your order.</p></div>
+  <div><h3 class="cond">Pay when it arrives</h3><p>Mobile money or cash on delivery in Winneba. Try the pair on first.</p></div>
+  <div><h3 class="cond">Wrong size? Swap it</h3><p>Unworn pairs can be exchanged within seven days. We collect the old pair when we deliver the new one.</p></div>
+</div></section>
+</main>
+
+<footer inert><div class="wrap">
+  <span>Stride Ghana. Orders: hello@example.com</span>
+  <span><a href="/privacy">Privacy policy</a> &nbsp; <a href="/terms">Terms of use</a></span>
+</div></footer>
+
+<script>
+const PRODUCTS=[
+ {n:'Accra Runner',t:'Sneakers',p:289,c:'#f2b900',s:'Sizes 38 to 46',img:'s-l1600.webp'},
+ {n:'Osu Court Low',t:'Sneakers',p:340,c:'#b3202a',s:'Sizes 36 to 45',img:'32104990-b3f6-411b-96bc-f992f7698639_800x800.avif'},
+ {n:'Cape Coast Slide',t:'Sandals',p:120,c:'#006b3f',s:'Sizes 37 to 46',img:'6cc7545c-9776-4127-88c2-a1c2b5745360.avif'},
+ {n:'Kente Strap Sandal',t:'Sandals',p:165,c:'#f2b900',s:'Sizes 36 to 42',img:'c63db1b3-f53f-4d32-91d5-72dc091b2343.avif'},
+ {n:'Ridge Derby',t:'Formal',p:450,c:'#8a5a3b',s:'Sizes 40 to 47',img:'1.jpg'},
+ {n:'Airport Loafer',t:'Formal',p:420,c:'#0d1b3d',s:'Sizes 39 to 46',img:'93896703-3997-49c0-ae8c-33045164e644.avif'}
+];
+const EXTRA_SHOES=['befb95b7-cb25-4a32-9c48-a3d858d4f30b.avif','4d94a7de-1cb8-407a-bf67-217e2960ebc2.avif'];
+const $=s=>document.querySelector(s), API='/api/check-location';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Product list
+let type='All';
+function drawShop(){
+  const types=['All',...new Set(PRODUCTS.map(p=>p.t))];
+  $('#tabs').innerHTML=types.map(t=>`<button type="button" aria-pressed="${t===type}" data-t="${t}">${t}</button>`).join('');
+  const products=PRODUCTS.filter(p=>type==='All'||p.t===type).map(p=>`<article class="card">
+    <div class="pic"><img src="img/${encodeURIComponent(p.img)}" alt="${esc(p.n)} shoes" loading="lazy"></div>
+    <div class="body"><h3>${esc(p.n)}</h3><span class="m">${esc(p.t)}, ${esc(p.s)}</span>
+    <div class="row"><span class="price">GHS ${p.p}</span><button class="add" type="button">Add to cart</button></div></div></article>`).join('');
+  const extras=type==='All'?EXTRA_SHOES.map((img,i)=>`<article class="card">
+    <div class="pic"><img src="img/${encodeURIComponent(img)}" alt="Additional shoe style ${i+1}" loading="lazy"></div>
+    <div class="body"><h3>More styles</h3><span class="m">Contact us for details</span></div></article>`).join(''):'';
+  $('#grid').innerHTML=products+extras;
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){type=b.dataset.t;drawShop()}});
+drawShop();
+
+// The catalog remains hidden until the server confirms the location was saved and is in range.
+function show(html,cls){const r=$('#result');r.className='result '+(cls||'');r.innerHTML=html}
+function render(d){
+  if(d.deliverable){
+    chip(d.zone);
+    $('#shop').hidden=false;
+    $('#location-gate').hidden=true;
+    document.querySelector('header').inert=false;
+    document.querySelector('main').inert=false;
+    document.querySelector('footer').inert=false;
+    $('#shop-title').focus();
+    show(`<b>Yes, we deliver in Winneba.</b>The shoe collection is now available.`,'ok');
+  }else{
+    show(`<b>We do not deliver to your location yet.</b>We currently deliver in Winneba. Your approximate location was saved to help us understand where to expand.`,'no');
+  }
+}
+function chip(z){const c=$('#chip');c.textContent='Delivering to '+z;c.style.display='inline-block'}
+async function post(body){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error(r.status===503?'save-unavailable':'request-failed');return r.json();
+}
+$('#check').addEventListener('click',()=>{
+  const btn=$('#check');
+  if(!navigator.geolocation){show('This browser cannot share location. Location access is required to view the collection.','warn');return}
+  btn.disabled=true;show('Waiting for your permission...','warn');
+  navigator.geolocation.getCurrentPosition(async p=>{
+    try{render(await post({lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy,consent:true}))}
+    catch(e){show(e.message==='save-unavailable'?'We could not securely save your location right now. Please try again later.':'We could not check your delivery area. Please try again.','warn')}
+    btn.disabled=false;
+  },e=>{
+    show(e.code===1?'Location permission is required to view the collection. Your location was not saved.':'We could not find your location. Please enable location services and try again.','warn');
+    btn.disabled=false;
+  },{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
+});
+</script>
+</body>
+</html>
